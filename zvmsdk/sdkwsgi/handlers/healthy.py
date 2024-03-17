@@ -15,7 +15,7 @@
 #    License for the specific language governing permissions and limitations
 #    under the License.
 
-"""Handler for the root of the sdk API."""
+"""Deprecated handler - See 'smapi.py' instead"""
 
 import json
 
@@ -30,7 +30,7 @@ from zvmsdk import utils
 def healthy(req):
 
     s = vmStatus.GetSMAPIStatus()
-    output = s.Get()
+    output = {'SMAPI': s.Get()}
     info_json = json.dumps(output)
     req.response.body = utils.to_utf8(info_json)
     req.response.content_type = 'application/json'
